@@ -396,6 +396,46 @@
   .home-greeting-row{ display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; }
   .home-date{ color:var(--color-text-muted); font-size:13px; font-weight:500; }
 
+
+  /* ---------- Leave-now card (Home) ---------- */
+  .leave-now{ max-width:440px; margin:0 0 20px; }
+  .leave-now[hidden]{ display:none; }
+  .ln-card{ border-radius:16px; padding:18px 18px 10px; background:var(--color-surface); border:1px solid var(--color-border); }
+  .ln-say{ display:flex; align-items:baseline; gap:8px; margin:0; font-weight:800; letter-spacing:-0.01em; font-size:18px; line-height:1.2; }
+  .ln-say .ln-n{ font-size:clamp(28px,8vw,34px); letter-spacing:-0.03em; font-variant-numeric:tabular-nums; line-height:1; }
+  .ln-card.ln-tight .ln-say{ color:var(--st-interview-text); }
+  .ln-card.ln-late .ln-say{ color:var(--st-rejected-text); }
+  .ln-card.ln-late .ln-say .ln-n{ font-size:clamp(26px,7vw,30px); }
+  .ln-for{ margin:8px 0 6px; color:var(--color-text-muted); font-size:14px; line-height:1.4; }
+  .ln-for b{ color:var(--color-text); font-weight:700; }
+  .ln-rail{ display:block; width:100%; height:auto; overflow:visible; }
+  .ln-lbl{ font:700 11px/1 "Quicksand",ui-rounded,system-ui,sans-serif; fill:var(--color-text-muted); }
+  .ln-gap{ font:800 12px/1 "Quicksand",ui-rounded,system-ui,sans-serif; }
+  .ln-quiet{ display:flex; gap:12px; padding:13px 2px; max-width:440px; }
+  .ln-quiet svg{ width:20px; height:20px; flex:none; margin-top:1px; color:var(--color-text-muted); }
+  .ln-quiet b{ display:block; font-weight:800; letter-spacing:-0.01em; }
+  .ln-quiet span{ color:var(--color-text-muted); }
+  /* Motion: at rest by default (and under reduced motion). Loops only when motion is allowed. */
+  .ln-drive{ transform:translateX(249px); }
+  .ln-arrive{ transform:none; }
+  @media (prefers-reduced-motion:no-preference){
+    .ln-drive{ animation:ln-drive 2.8s cubic-bezier(.16,1,.3,1) infinite; }
+    .ln-arrive{ animation:ln-arrive 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+    @keyframes ln-drive{
+      0%{ transform:translateX(-40px); opacity:0; }
+      10%{ opacity:1; }
+      62%{ transform:translateX(249px); opacity:1; }
+      88%{ transform:translateX(249px); opacity:1; }
+      100%{ transform:translateX(249px); opacity:0; }
+    }
+    @keyframes ln-arrive{
+      0%{ transform:translateX(-56px); opacity:.35; }
+      38%{ transform:translateX(0); opacity:1; }
+      88%{ transform:translateX(0); opacity:1; }
+      100%{ transform:translateX(0); opacity:0; }
+    }
+  }
+
   .home-section-head{ margin-bottom:12px; }
   .home-section-head h2{ margin:0; }
   .home-section-head-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
@@ -699,6 +739,24 @@
     </div>
 
     <div class="week-strip" id="weekStrip"></div>
+
+    <!-- Leave-now card. Icons: Tabler Icons 3.55.0 (MIT), paths unmodified.
+         MIT License. Copyright (c) 2020-2026 Pawel Kuna. Permission is hereby granted, free of charge, to any
+         person obtaining a copy of this software and associated documentation files (the "Software"), to deal in
+         the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+         publish, distribute, sublicense, and/or sell copies of the Software, subject to the conditions of the MIT
+         License: the above copyright notice and this permission notice shall be included in all copies or
+         substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="tb-bus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></g></symbol>
+        <symbol id="tb-bus-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M17 4c3.4 0 6 3.64 6 8v5a1 1 0 0 1 -1 1h-1.171a3.001 3.001 0 0 1 -5.658 0h-6.342a3.001 3.001 0 0 1 -5.658 0h-1.171a1 1 0 0 1 -1 -1v-11a2 2 0 0 1 2 -2zm-11 12a1 1 0 1 0 0 2a1 1 0 0 0 0 -2m12 0a1 1 0 1 0 0 2a1 1 0 0 0 0 -2m-.76 -9.989l1.068 4.989h2.636c-.313 -2.756 -1.895 -4.82 -3.704 -4.989m-11.24 -.011h-3v3h3zm5 0h-3v3h3zm4.191 0h-2.191v3h2.834z"/></symbol>
+        <symbol id="tb-bus-stop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -4"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M10 5h7c2.761 0 5 3.134 5 7v5h-2"/><path d="M16 17h-8"/><path d="M16 5l1.5 7h4.5"/><path d="M9.5 10h7.5"/><path d="M12 5v5"/><path d="M5 9v11"/></g></symbol>
+        <symbol id="tb-wifi-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a7.963 7.963 0 0 1 3.864 -2.14m4.163 .155a7.965 7.965 0 0 1 3.287 2"/><path d="M3.515 9.515a12 12 0 0 1 3.544 -2.455m3.101 -.92a12 12 0 0 1 10.325 3.374"/><path d="M3 3l18 18"/></g></symbol>
+        <symbol id="tb-cal-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M15 19l2 2l4 -4"/></g></symbol>
+      </defs>
+    </svg>
+    <div class="leave-now" id="leaveNow" hidden></div>
 
     <div class="home-section-head">
       <h2>Today at a glance</h2>
@@ -1057,6 +1115,7 @@
   </div>
 </div>
 
+<script src="leave-now.js"></script>
 <script>
 (function(){
   var START_HOUR = 5;
@@ -1097,7 +1156,12 @@
   var BUS_DIR_TO_CAMPUS = 0;
   var BUS_DIR_TO_HOME = 1;
   var BUS_REFRESH_MS = 60000;
-  var nextBusToCampus = null;
+  // Departures from the home stop toward campus. undefined = not fetched yet, null = fetch failed,
+  // [] = no buses left today, [items] = upcoming Route 31 departures. One owner for Up Next and Leave-now.
+  var busToCampus;
+  var busFetchedAt = 0;
+  var busFetching = false;
+  var LEAVE_NOW_STALE_MS = 2 * 60 * 1000;
 
   var BOSTON_TZ = 'America/New_York';
   function bostonNow(){
@@ -2758,6 +2822,7 @@
     miniCalMonth = new Date(selectedCalDate.y, selectedCalDate.m, 1);
     renderWeekStrip();
     renderHomeGreeting();
+    renderLeaveNow();
     renderHomeUpNext();
     renderMiniCal();
   }
@@ -2768,6 +2833,7 @@
     selectedCalDate = { y: year, m: month, d: dayNum };
     renderWeekStrip();
     renderHomeGreeting();
+    renderLeaveNow();
     renderHomeUpNext();
     renderMiniCal();
   }
@@ -2879,6 +2945,7 @@
       listEl.appendChild(buildUpNextItem('src-schedule', 'Next up', nextEvent.title, nextEvent.start + '–' + nextEvent.end + (nextEvent.loc ? ' · ' + nextEvent.loc : '')));
     }
 
+    var nextBusToCampus = (busToCampus && busToCampus.length) ? busToCampus[0] : null;
     if(nextBusToCampus){
       hasAny = true;
       var busMins = busMinutesAway(nextBusToCampus.arrival_time);
@@ -3092,6 +3159,7 @@
     renderHomeDate();
     renderWeekStrip();
     renderStatCards();
+    renderLeaveNow();
     renderHomeUpNext();
     renderRecentApplications();
     renderMiniCal();
@@ -3323,11 +3391,230 @@
   }
 
   function fetchNextBus(){
+    busFetching = true;
+    var homeBefore = document.getElementById('tab-home');
+    if(homeBefore && !homeBefore.hidden) renderLeaveNow();
     fetchBusDepartures(BUS_STOP_HOME, BUS_DIR_TO_CAMPUS).then(function(items){
-      nextBusToCampus = (items && items.length) ? items[0] : null;
+      var merged = window.LeaveNow
+        ? window.LeaveNow.mergeFetch(busToCampus, busFetchedAt, items, Date.now(), window.LeaveNow.CONFIG.staleOkMs)
+        : { data: items, at: Date.now() };
+      busToCampus = merged.data;
+      busFetchedAt = merged.at;
+      busFetching = false;
       var homeTab = document.getElementById('tab-home');
-      if(homeTab && !homeTab.hidden) renderHomeUpNext();
+      if(homeTab && !homeTab.hidden){ renderHomeUpNext(); renderLeaveNow(); }
     });
+  }
+
+  // A tab left open (phone asleep, laptop closed) holds old times. Refetch the moment it is visible again.
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState !== 'visible' || !appReady) return;
+    fetchNextBus();
+  });
+
+  /* ---------- Leave-now card ---------- */
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var LN_CLASS_X = 209;
+  var LN_PX_PER_MIN = 4.9;
+  var LN_COLOR_OK = '#0e7490';
+  var LN_COLOR_TIGHT = '#b45309';
+  var LN_COLOR_LATE = '#b91c1c';
+
+  function svgEl(name, attrs, text){
+    var el = document.createElementNS(SVG_NS, name);
+    Object.keys(attrs || {}).forEach(function(k){ el.setAttribute(k, attrs[k]); });
+    if(text != null) el.textContent = text;
+    return el;
+  }
+
+  function clockShort(unixSeconds){
+    return formatBusTime(unixSeconds).replace(/\s?[AP]M$/i, '');
+  }
+
+  function minuteClockShort(minOfDay){
+    var h = Math.floor(minOfDay / 60) % 24;
+    var m = String(minOfDay % 60).padStart(2, '0');
+    var h12 = h % 12;
+    if(h12 === 0) h12 = 12;
+    return h12 + ':' + m;
+  }
+
+  function railTitle(title){
+    var t = String(title || 'Class');
+    return t.length > 16 ? t.slice(0, 15) + '\u2026' : t;
+  }
+
+  function busMark(x, color, filled, cls){
+    var g = svgEl('g', cls ? { 'class': cls } : {});
+    g.appendChild(svgEl('use', { href: filled ? '#tb-bus-fill' : '#tb-bus', x: x - 14, y: 24, width: 28, height: 28, style: 'color:' + color }));
+    return g;
+  }
+
+  function buildRail(r, mode){
+    var svg = svgEl('svg', { 'class': 'ln-rail', viewBox: '0 0 320 96' });
+    svg.appendChild(svgEl('line', { x1: 8, y1: 46, x2: 316, y2: 46, stroke: '#d6d3d1', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+
+    if(mode === 'loading'){
+      svg.setAttribute('aria-hidden', 'true');
+      svg.appendChild(svgEl('line', { x1: 296, y1: 20, x2: 296, y2: 46, stroke: '#18181b', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('rect', { x: 284, y: 6, width: 24, height: 16, rx: 4, fill: LN_COLOR_OK }));
+      svg.appendChild(svgEl('text', { x: 296, y: 18, 'text-anchor': 'middle', style: 'font:800 10px/1 Quicksand,ui-rounded,system-ui,sans-serif;fill:#fff' }, '31'));
+      var drive = busMark(22, LN_COLOR_OK, true, 'ln-drive');
+      svg.appendChild(drive);
+      svg.appendChild(svgEl('text', { x: 296, y: 68, 'text-anchor': 'middle', 'class': 'ln-lbl' }, 'Boulders'));
+      return svg;
+    }
+
+    var classX = LN_CLASS_X;
+    var bus = r.bus;
+    var color = r.state === 'tight' ? LN_COLOR_TIGHT : r.state === 'late' ? LN_COLOR_LATE : LN_COLOR_OK;
+    var scale = LN_PX_PER_MIN;
+    if(r.state !== 'late' && r.inHandMin > 0) scale = Math.min(LN_PX_PER_MIN, (classX - 32) / Math.max(r.inHandMin, 1));
+
+    var chosenX = r.state === 'late'
+      ? Math.min(296, classX + (bus.arriveIn - r.classIn) * scale)
+      : Math.max(30, classX - (r.classIn - bus.arriveIn) * scale);
+    var busClock = clockShort(bus.arriveSec);
+
+    // bracket and its note
+    if(r.state === 'late'){
+      svg.appendChild(svgEl('path', { d: 'M' + classX + ' 24v-6h' + Math.max(8, chosenX - classX) + 'v6', fill: 'none', stroke: LN_COLOR_LATE, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      svg.appendChild(svgEl('text', { x: Math.min(chosenX + 6, 250), y: 12, 'text-anchor': 'start', 'class': 'ln-gap', style: 'fill:' + LN_COLOR_LATE }, r.minutesLate + ' min late'));
+    } else {
+      svg.appendChild(svgEl('path', { d: 'M' + chosenX + ' 24v-6h' + (classX - chosenX) + 'v6', fill: 'none', stroke: color, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      svg.appendChild(svgEl('text', { x: classX - 5, y: 12, 'text-anchor': 'end', 'class': 'ln-gap', style: 'fill:' + color }, r.inHandMin + ' min in hand'));
+    }
+
+    // class line and label
+    svg.appendChild(svgEl('line', { x1: classX, y1: 6, x2: classX, y2: 76, stroke: '#18181b', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+    svg.appendChild(svgEl('text', { x: classX, y: 92, 'text-anchor': 'middle', 'class': 'ln-lbl', style: 'fill:#18181b' }, railTitle(r.event.title) + ', ' + minuteClockShort(r.startMin)));
+
+    // optional slot while updating
+    if(mode === 'updating'){
+      svg.appendChild(svgEl('rect', { x: chosenX - 16, y: 26, width: 32, height: 26, rx: 6, fill: 'none', stroke: color, 'stroke-width': 1.5, 'stroke-dasharray': '3 3', opacity: '0.6' }));
+    }
+
+    // chosen bus
+    svg.appendChild(busMark(chosenX, color, true, mode === 'updating' ? 'ln-arrive' : ''));
+    if(r.state === 'late'){
+      svg.appendChild(svgEl('text', { x: chosenX - 8, y: 68, 'text-anchor': 'start', 'class': 'ln-lbl', style: 'fill:' + LN_COLOR_LATE }, busClock + ' late'));
+    } else {
+      svg.appendChild(svgEl('text', { x: chosenX, y: 68, 'text-anchor': 'middle', 'class': 'ln-lbl', style: 'fill:' + color }, busClock));
+    }
+
+    // next bus (late), only when there is room for it
+    if(r.state !== 'late' && r.next){
+      var nextX = classX + (r.next.arriveIn - r.classIn) * scale;
+      if(nextX >= classX + 14 && nextX <= 292){
+        svg.appendChild(busMark(nextX, LN_COLOR_LATE, false, ''));
+        svg.appendChild(svgEl('text', { x: nextX - 8, y: 68, 'text-anchor': 'start', 'class': 'ln-lbl', style: 'fill:' + LN_COLOR_LATE }, clockShort(r.next.arriveSec) + ' late'));
+      }
+    }
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', r.state === 'late'
+      ? 'Bus rail. The next bus reaches class at ' + busClock + ', ' + r.minutesLate + ' minutes after it starts.'
+      : 'Bus rail. The ' + clockShort(bus.depSec) + ' bus reaches class at ' + busClock + ', ' + r.inHandMin + ' minutes before it starts.');
+    return svg;
+  }
+
+  function lnP(cls, parts){
+    var p = document.createElement('p');
+    p.className = cls;
+    parts.forEach(function(part){
+      if(typeof part === 'string') p.appendChild(document.createTextNode(part));
+      else p.appendChild(part);
+    });
+    return p;
+  }
+  function lnB(text){ var b = document.createElement('b'); b.textContent = text; return b; }
+  function lnN(text){ var s = document.createElement('span'); s.className = 'ln-n'; s.textContent = text; return s; }
+
+  function lnQuiet(iconId, title, sub){
+    var row = document.createElement('div');
+    row.className = 'ln-quiet';
+    var svg = svgEl('svg', { 'aria-hidden': 'true' });
+    svg.appendChild(svgEl('use', { href: '#' + iconId }));
+    var box = document.createElement('div');
+    var b = document.createElement('b'); b.textContent = title;
+    var span = document.createElement('span'); span.textContent = sub;
+    box.appendChild(b); box.appendChild(span);
+    row.appendChild(svg); row.appendChild(box);
+    return row;
+  }
+
+  function renderLeaveNow(){
+    var host = document.getElementById('leaveNow');
+    if(!host) return;
+    var LN = window.LeaveNow;
+    if(!LN || selectedDayIndex !== getTodayIndex()){ host.hidden = true; host.innerHTML = ''; return; }
+
+    var now = bostonNow();
+    var r = LN.compute({
+      events: events,
+      dayIndex: getTodayIndex(),
+      nowMin: now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60,
+      nowSec: Date.now() / 1000,
+      departures: busToCampus,
+      config: LN.CONFIG
+    });
+
+    host.innerHTML = '';
+    host.hidden = false;
+
+    if(r.state === 'unavailable'){
+      host.appendChild(lnQuiet('tb-wifi-off', 'Live times unavailable', 'Couldn\u2019t reach Route 31 times right now. The Bus tab will retry.'));
+      return;
+    }
+    if(r.state === 'no-event'){
+      var sub = r.later
+        ? 'Next up: ' + DAY_NAMES_FULL[r.later.day] + ', ' + r.later.event.title + ' at ' + minuteClockShort(r.later.startMin) + '.'
+        : 'No classes or shifts coming up.';
+      host.appendChild(lnQuiet('tb-cal-check', 'Nothing left to catch today', sub));
+      return;
+    }
+    if(r.state === 'none-left'){
+      host.appendChild(lnQuiet('tb-bus-stop', 'No more Route 31 buses today', 'Nothing left from Boulders for ' + r.event.title + ' at ' + minuteClockShort(r.startMin) + '.'));
+      return;
+    }
+
+    var card = document.createElement('div');
+    card.className = 'ln-card';
+    card.setAttribute('role', 'group');
+
+    if(r.state === 'loading'){
+      card.setAttribute('role', 'status');
+      card.setAttribute('aria-label', 'Checking Route 31');
+      card.appendChild(lnP('ln-say', ['Checking Route 31']));
+      card.appendChild(lnP('ln-for', ['Looking up the next buses from Boulders.']));
+      card.appendChild(buildRail(r, 'loading'));
+      host.appendChild(card);
+      return;
+    }
+
+    var cfg = LN.CONFIG;
+    var updating = busFetching && busToCampus && (Date.now() - busFetchedAt) > LEAVE_NOW_STALE_MS;
+    if(updating) card.setAttribute('aria-busy', 'true');
+    var kind = r.event.category === 'college' ? 'class' : 'shift';
+
+    if(r.state === 'late'){
+      card.classList.add('ln-late');
+      card.setAttribute('aria-label', 'Late either way for ' + r.event.title);
+      card.appendChild(lnP('ln-say', [lnN('Late either way')]));
+      card.appendChild(lnP('ln-for', ['The ' + clockShort(r.bus.depSec) + ' bus gets you there at ', lnB(clockShort(r.bus.arriveSec)), ', ' + r.minutesLate + ' minute' + (r.minutesLate === 1 ? '' : 's') + ' after your ' + kind + ' starts.']));
+    } else if(r.state === 'tight'){
+      card.classList.add('ln-tight');
+      card.setAttribute('aria-label', 'Leave now for ' + r.event.title);
+      card.appendChild(lnP('ln-say', [lnN('Leave now')]));
+      var spare = r.spareMin;
+      card.appendChild(lnP('ln-for', ['Bus at ', lnB(formatBusTime(r.bus.depSec)), '. The walk is ' + cfg.walkToStopMin + ' min, ' + (spare > 0 ? 'so you have ' + spare + ' to spare.' : 'so go now.')]));
+    } else {
+      card.setAttribute('aria-label', 'Leave in ' + r.leaveInMin + ' minutes for ' + r.event.title);
+      card.appendChild(lnP('ln-say', ['Leave in ', lnN(String(r.leaveInMin)), ' min']));
+      card.appendChild(lnP('ln-for', ['Route 31 from Boulders at ', lnB(formatBusTime(r.bus.depSec)), '.']));
+    }
+    card.appendChild(buildRail(r, updating ? 'updating' : 'normal'));
+    host.appendChild(card);
   }
 
   function renderBusList(container, items, directionLabel){

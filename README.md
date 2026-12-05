@@ -15,3 +15,16 @@ static works fine).
 
 Bookmark the URL, or on mobile use "Add to Home Screen" for quick access —
 it behaves like a small app.
+
+## Leave-now card tests
+
+The Home tab's "Leave now" card gets its numbers from `leave-now.js` (plain
+script, loaded by `index.html`). Its tests use Node's built-in runner, so there
+is nothing to install:
+
+```
+node --test tests/*.test.js
+```
+
+The walk, ride and buffer minutes at the top of `leave-now.js` are placeholders
+until measured.
