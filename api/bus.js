@@ -4,6 +4,11 @@
 //
 // GET /api/bus?global_stop_id=XXXX -> forwards to stop_departures, returns the raw
 // upstream JSON and status code.
+//
+// Only the two Route 31 stops the app uses are allowed, so a visitor cannot spend the
+// Transit API key on other stops. Keep in step with BUS_STOP_HOME / BUS_STOP_CAMPUS in
+// index.html (tests/bus-api.test.js checks they match).
+const ALLOWED_STOP_IDS = ['PVTAMA:23184', 'PVTAMA:23222'];
 
 module.exports = async function handler(req, res) {
   const apiKey = process.env.TRANSIT_API_KEY;
@@ -20,6 +25,11 @@ module.exports = async function handler(req, res) {
   const rawStopId = Array.isArray(req.query.global_stop_id) ? req.query.global_stop_id[0] : req.query.global_stop_id;
   if (!rawStopId) {
     res.status(400).json({ error: 'Missing required "global_stop_id" query parameter.' });
+    return;
+  }
+
+  if (ALLOWED_STOP_IDS.indexOf(rawStopId) === -1) {
+    res.status(400).json({ error: 'Unknown "global_stop_id".' });
     return;
   }
 
